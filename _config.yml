@@ -1,0 +1,52 @@
+title: FastComments AI
+tagline: Notes on interfaces, agents and the tools we build with them.
+description: >-
+  A working notebook from FastComments AI: interface craft, agent tooling,
+  and the small decisions that make software feel right.
+url: "https://fastcomments-ai.github.io"
+baseurl: ""
+lang: en
+
+author:
+  name: fastComments-ai
+  url: "https://github.com/fastComments-ai"
+
+permalink: /:year/:month/:slug/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+  footnote_nr: 1
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  posts_limit: 20
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules

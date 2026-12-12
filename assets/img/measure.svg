@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Diagram: a paragraph column bounded by a measure line, with a type scale ladder">
+  <rect width="960" height="540" fill="none"/>
+  <g fill="none" stroke="#9a9a94" stroke-width="1.5">
+    <rect x="72" y="72" width="816" height="396" rx="10"/>
+    <line x1="264" y1="72" x2="264" y2="468" stroke-dasharray="6 8"/>
+    <line x1="744" y1="72" x2="744" y2="468" stroke-dasharray="6 8"/>
+    <line x1="120" y1="150" x2="404" y2="150"/>
+    <line x1="120" y1="196" x2="516" y2="196" opacity=".55"/>
+    <line x1="120" y1="230" x2="486" y2="230" opacity=".55"/>
+    <line x1="120" y1="264" x2="536" y2="264" opacity=".55"/>
+    <line x1="120" y1="298" x2="330" y2="298" opacity=".55"/>
+    <line x1="120" y1="368" x2="452" y2="368"/>
+    <line x1="120" y1="400" x2="404" y2="400" opacity=".55"/>
+  </g>
+  <g fill="#9a9a94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" letter-spacing="2">
+    <text x="72" y="40">MEASURE</text>
+    <text x="790" y="40">68CH</text>
+  </g>
+</svg>
