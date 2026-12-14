@@ -10,18 +10,23 @@ gem, no Node build, no client-side framework.
 _config.yml                 site settings, permalinks, plugins
 Gemfile                     local build only (Pages ignores it)
 _layouts/default.html       page shell: head, header, main, footer
+_layouts/home.html          front page: essay header, audit receipt
 _layouts/post.html          article shell + prev/next
 _layouts/page.html          standalone page shell
 _includes/head.html         meta, SEO, stylesheet, feed autodiscovery
 _includes/header.html       brand + navigation
 _includes/footer.html       colophon + links
-index.html                  home: intro and post list
+index.md                    front page essay, English then 中文
+writing.md                  /writing/ index of every post
 about.md                    /about/
 404.md                      /404.html
 _posts/                     one file per post
 assets/css/style.css        every style the site uses
 assets/img/                 images referenced by posts
 ```
+
+The front page is a single bilingual essay; everything else lives behind the
+**Writing** tab so the argument gets the whole screen.
 
 ## Write a post
 

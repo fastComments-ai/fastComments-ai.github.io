@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<article class="essay">
+  <header class="essay-head">
+    {%- if page.eyebrow %}
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    {%- endif %}
+    <h1 class="essay-title">{{ page.title }}</h1>
+    {%- if page.lede %}
+    <p class="essay-lede">{{ page.lede }}</p>
+    {%- endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span aria-hidden="true">·</span>
+      <a href="#zh">中文版</a>
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <aside class="receipt" aria-label="Audit receipt">
+    <p class="receipt-title">Audit receipt · 审核回执</p>
+    <ul>
+      <li>Drafted with a language model, then read end to end by a person.</li>
+      <li>Every figure recomputed; every quote compared with the original.</li>
+      <li>Claims that could not be verified are marked, not smoothed over.</li>
+      <li>Published under a named author who answers for it.</li>
+    </ul>
+    <p class="receipt-foot">Published 2026-12-14 · 中英双语</p>
+  </aside>
+
+  <p class="essay-more">
+    <a href="{{ '/writing/' | relative_url }}">More notes, references and other writing →</a>
+  </p>
+</article>
