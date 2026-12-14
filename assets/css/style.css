@@ -9,7 +9,7 @@
 /* 1. Tokens ---------------------------------------------------------------- */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: #fbfbf9;
   --bg-subtle: #f2f2ed;
@@ -36,8 +36,12 @@
   --gutter: 1.5rem;
 }
 
+/* Dark palette: the OS preference by default, or an explicit choice from the
+   header switch. Keep the two blocks in sync. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
     --bg: #0d0f11;
     --bg-subtle: #16191c;
     --fg: #e9e9e6;
@@ -54,6 +58,26 @@
     --syntax-number: #f0b072;
     --syntax-name: #7fb6e8;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0f11;
+  --bg-subtle: #16191c;
+  --fg: #e9e9e6;
+  --muted: #9ba1a6;
+  --rule: #26292c;
+  --rule-strong: #3a3e42;
+  --accent: #86a7ff;
+  --accent-soft: rgba(134, 167, 255, 0.1);
+  --mark: #4a3c10;
+  --warn: #ffa07a;
+
+  --syntax-keyword: #c792ea;
+  --syntax-string: #8fd39a;
+  --syntax-number: #f0b072;
+  --syntax-name: #7fb6e8;
 }
 
 /* 2. Base ------------------------------------------------------------------ */
@@ -197,6 +221,64 @@ a:hover {
 
 .site-nav a:hover {
   color: var(--fg);
+}
+
+.theme-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+/* Only rendered when the script runs, so there is never a dead control. */
+:root[data-js] .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle:hover {
+  border-color: var(--rule-strong);
+  background: var(--bg-subtle);
+  color: var(--fg);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme]) .theme-toggle .icon-moon {
+    display: none;
+  }
 }
 
 .site-footer {
@@ -1081,6 +1163,16 @@ a:hover {
 @media (max-width: 40rem) {
   :root {
     --gutter: 1.15rem;
+  }
+
+  .site-nav {
+    gap: 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .theme-toggle {
+    width: 1.85rem;
+    height: 1.85rem;
   }
 
   .hero-inner {

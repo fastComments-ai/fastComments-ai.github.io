@@ -87,11 +87,15 @@ in `.git/config`.
 
 ## Design notes
 
-- One stylesheet, custom properties for color, no framework. Dark mode follows the OS.
+- One stylesheet, custom properties for color, no framework. Light and dark themes; the
+  page follows the OS until the header switch sets an explicit choice, which is
+  remembered in `localStorage` and applied before first paint.
 - The front page opens with a full-bleed dark hero — aurora, faint grid, gradient
   headline, two calls to action, and a three-step pipeline (Draft → Audit → Publish) that
   states the argument before you scroll.
 - Measure is about 68 characters; prose is 17px/1.75 with a balanced heading scale.
 - Semantic HTML with a skip link, visible focus rings, and a `prefers-reduced-motion`
   fallback. Links are underlined, never color-only.
-- Every page works without JavaScript, because there is none.
+- Content is server-rendered Markdown. The only script is the theme switch, inlined in
+  the head so a saved choice applies before the first paint; with JavaScript off the
+  switch hides itself and the page still follows `prefers-color-scheme`.
