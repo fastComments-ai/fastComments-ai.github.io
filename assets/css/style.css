@@ -231,35 +231,210 @@ a:hover {
   text-underline-offset: 0.2em;
 }
 
-/* 5. Home essay ------------------------------------------------------------ */
+/* 5. Front page hero ------------------------------------------------------ */
 
-.essay {
-  padding-top: 4rem;
+.hero {
+  --hero-fg: #f3f4f6;
+  --hero-muted: #a4aab4;
+  --hero-line: rgba(255, 255, 255, 0.09);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background: #07080a;
+  color: var(--hero-fg);
+}
+
+.hero-aurora {
+  position: absolute;
+  z-index: -2;
+  inset: -35% -15% -25%;
+  background:
+    radial-gradient(42% 52% at 16% 28%, rgba(72, 112, 255, 0.55), transparent 62%),
+    radial-gradient(38% 46% at 82% 12%, rgba(176, 84, 255, 0.42), transparent 64%),
+    radial-gradient(46% 42% at 62% 92%, rgba(32, 200, 172, 0.22), transparent 66%);
+  filter: blur(34px);
+  animation: hero-drift 28s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(var(--hero-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(75% 80% at 50% 0%, #000 10%, transparent 85%);
+  mask-image: radial-gradient(75% 80% at 50% 0%, #000 10%, transparent 85%);
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+.hero-inner {
+  padding-block: 5.5rem 3.5rem;
 }
 
 .eyebrow {
-  margin-bottom: 1rem;
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+  color: var(--hero-muted);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.essay-title {
-  max-width: 26ch;
-  font-size: clamp(2.05rem, 5.2vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+.pill {
+  padding: 0.28em 0.65em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e9ecf1;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
 }
 
-.essay-lede {
-  max-width: 50ch;
-  margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: 1.1875rem;
+.hero-title {
+  max-width: 21ch;
+  font-size: clamp(2.35rem, 6.2vw, 4rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title .grad {
+  color: #c9a6ff;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .hero-title .grad {
+    background: linear-gradient(94deg, #9db9ff 0%, #c9a6ff 46%, #7fe3d0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-lede {
+  max-width: 46ch;
+  margin-top: 1.5rem;
+  color: var(--hero-muted);
+  font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-primary {
+  background: #f5f6f8;
+  color: #0a0b0d;
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  color: #dfe3ea;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 3.25rem 0 0;
+  padding: 0;
+  border: 1px solid var(--hero-line);
+  border-radius: 14px;
+  background: var(--hero-line);
+  list-style: none;
+  overflow: hidden;
+}
+
+.pipeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: rgba(7, 8, 10, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.pipeline-num {
+  color: #8fb0ff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.pipeline-label {
+  color: #f0f2f5;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pipeline-value {
+  color: var(--hero-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Essay body below the hero */
+
+.essay-body {
+  padding-top: 3.75rem;
+  scroll-margin-top: 4.5rem;
+}
+
+#zh {
+  scroll-margin-top: 4.5rem;
 }
 
 .lang-divider {
@@ -282,7 +457,7 @@ a:hover {
   background: var(--rule);
 }
 
-.essay .prose blockquote {
+.essay-body blockquote {
   margin-block: 2.25em;
   padding-left: 1.35em;
   border-left: 2px solid var(--accent);
@@ -292,11 +467,12 @@ a:hover {
   letter-spacing: -0.01em;
 }
 
-.essay .prose blockquote p {
+.essay-body blockquote p {
   margin-bottom: 0;
 }
 
-.receipt {  margin-top: 3.5rem;
+.receipt {
+  margin-top: 3.5rem;
   padding: 1.25rem 1.4rem;
   border: 1px dashed var(--rule-strong);
   border-radius: 10px;
@@ -907,9 +1083,21 @@ a:hover {
     --gutter: 1.15rem;
   }
 
-  .intro,
-  .essay {
-    padding-block: 3rem 1.5rem;
+  .hero-inner {
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
+  }
+
+  .hero-lede {
+    font-size: 1.0625rem;
+  }
+
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.5rem;
   }
 
   .post {
@@ -974,5 +1162,29 @@ a:hover {
   .prose a::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
+  }
+
+  .hero {
+    background: #fff;
+    color: #000;
+    border: 0;
+  }
+
+  .hero-aurora,
+  .hero-grid,
+  .hero-actions,
+  .pipeline,
+  .eyebrow {
+    display: none;
+  }
+
+  .hero-title .grad {
+    background: none;
+    -webkit-text-fill-color: #000;
+    color: #000;
+  }
+
+  .hero-lede {
+    color: #333;
   }
 }

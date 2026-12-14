@@ -1,23 +1,51 @@
 ---
 layout: default
 ---
-<article class="essay">
-  <header class="essay-head">
-    {%- if page.eyebrow %}
-    <p class="eyebrow">{{ page.eyebrow }}</p>
-    {%- endif %}
-    <h1 class="essay-title">{{ page.title }}</h1>
-    {%- if page.lede %}
-    <p class="essay-lede">{{ page.lede }}</p>
-    {%- endif %}
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+<header class="hero">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">
+      <span class="pill">{{ page.eyebrow | default: "Essay" }}</span>
+      <span>{{ page.date | date: "%b %-d, %Y" }}</span>
       <span aria-hidden="true">·</span>
-      <a href="#zh">中文版</a>
+      <span>中英双语</span>
     </p>
-  </header>
 
-  <div class="prose">
+    <h1 class="hero-title">
+      <span>{{ page.headline | default: page.title }}</span>
+      <span class="grad">{{ page.headline_accent }}</span>
+    </h1>
+
+    <p class="hero-lede">{{ page.lede }}</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#essay">Read the essay <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#zh" lang="zh-Hans">中文版</a>
+    </div>
+
+    <ol class="pipeline" aria-label="How an article gets here">
+      <li>
+        <span class="pipeline-num">01</span>
+        <span class="pipeline-label">Draft</span>
+        <span class="pipeline-value">A model writes it in seconds.</span>
+      </li>
+      <li>
+        <span class="pipeline-num">02</span>
+        <span class="pipeline-label">Audit</span>
+        <span class="pipeline-value">A person checks every claim.</span>
+      </li>
+      <li>
+        <span class="pipeline-num">03</span>
+        <span class="pipeline-label">Publish</span>
+        <span class="pipeline-value">With a receipt, not a disclaimer.</span>
+      </li>
+    </ol>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="prose essay-body" id="essay">
     {{ content }}
   </div>
 
@@ -35,4 +63,4 @@ layout: default
   <p class="essay-more">
     <a href="{{ '/writing/' | relative_url }}">More notes, references and other writing →</a>
   </p>
-</article>
+</div>

@@ -1,7 +1,9 @@
 ---
 layout: home
-eyebrow: Essay · 随笔
+eyebrow: Essay
 title: AI made writing cheap. Trust is still expensive.
+headline: AI made writing cheap.
+headline_accent: Trust is still expensive.
 lede: >-
   Anyone can produce a thousand words in an hour now. The scarce thing is no longer the
   text — it is knowing which sentences are true.
